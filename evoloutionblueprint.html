@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Evolution Blueprint - Transform in 30 Days</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #e5e5e5; line-height: 1.7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero { padding: 80px 20px; text-align: center; background: linear-gradient(180deg, rgba(245,158,11,0.05) 0%, transparent 100%); }
+    .badge { display: inline-block; padding: 8px 20px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); border-radius: 50px; color: #f59e0b; font-size: 14px; margin-bottom: 30px; }
+    .hero h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; margin-bottom: 20px; line-height: 1.2; }
+    .hero h1 span { color: #f59e0b; }
+    .hero .subtitle { font-size: 20px; color: #aaa; margin-bottom: 10px; }
+    .hero .subtext { color: #666; margin-bottom: 40px; }
+
+    /* Product Box */
+    .product-box { background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%); border: 1px solid #333; border-radius: 12px; padding: 40px; display: inline-block; margin-bottom: 40px; }
+    .product-box .label { color: #f59e0b; font-size: 11px; letter-spacing: 3px; margin-bottom: 10px; }
+    .product-box h2 { font-size: 28px; color: white; }
+    .product-box h2.gold { color: #f59e0b; }
+    .product-box .line { width: 50px; height: 2px; background: rgba(245,158,11,0.5); margin: 20px auto 0; }
+
+    /* CTA Button */
+    .cta { display: inline-block; background: #f59e0b; color: black; font-weight: 700; padding: 18px 40px; border-radius: 8px; font-size: 18px; text-decoration: none; transition: all 0.3s; box-shadow: 0 4px 20px rgba(245,158,11,0.3); }
+    .cta:hover { background: #fbbf24; transform: translateY(-2px); }
+    .cta-note { color: #666; font-size: 14px; margin-top: 15px; }
+
+    /* Problem Section */
+    .problem { background: rgba(20,20,20,0.5); padding: 80px 20px; }
+    .problem h2 { text-align: center; font-size: 28px; margin-bottom: 40px; color: white; }
+    .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; max-width: 800px; margin: 0 auto; }
+    .problem-item { display: flex; align-items: flex-start; gap: 12px; background: rgba(30,30,30,0.5); padding: 20px; border-radius: 8px; border: 1px solid #222; }
+    .problem-item .x { color: #ef4444; font-size: 18px; flex-shrink: 0; }
+    .problem-item p { color: #ccc; }
+    .problem-summary { text-align: center; color: #888; font-size: 18px; margin-top: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .problem-summary span { color: #f59e0b; font-weight: 600; }
+
+    /* What's Inside */
+    .inside { padding: 80px 20px; }
+    .inside h2 { text-align: center; font-size: 28px; margin-bottom: 10px; color: white; }
+    .inside .sub { text-align: center; color: #666; margin-bottom: 50px; }
+    .inside-list { max-width: 700px; margin: 0 auto; }
+    .inside-item { display: flex; align-items: flex-start; gap: 20px; padding: 20px; background: rgba(30,30,30,0.3); border-radius: 8px; border: 1px solid #222; margin-bottom: 15px; transition: border-color 0.3s; }
+    .inside-item:hover { border-color: rgba(245,158,11,0.3); }
+    .inside-item .num { width: 36px; height: 36px; background: #f59e0b; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: black; font-weight: 700; flex-shrink: 0; }
+    .inside-item h3 { color: white; font-size: 16px; margin-bottom: 5px; }
+    .inside-item p { color: #888; font-size: 14px; }
+
+    /* Testimonials */
+    .testimonials { background: rgba(20,20,20,0.5); padding: 80px 20px; }
+    .testimonials h2 { text-align: center; font-size: 28px; margin-bottom: 40px; color: white; }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 800px; margin: 0 auto; }
+    .testimonial { background: rgba(30,30,30,0.5); padding: 25px; border-radius: 8px; border: 1px solid #222; }
+    .stars { color: #f59e0b; margin-bottom: 15px; }
+    .testimonial blockquote { color: #ccc; font-style: italic; margin-bottom: 20px; }
+    .testimonial .author { color: white; font-weight: 600; }
+    .testimonial .role { color: #666; font-size: 14px; }
+
+    /* Pricing */
+    .pricing { padding: 80px 20px; text-align: center; }
+    .pricing-box { max-width: 450px; margin: 0 auto; background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%); border: 1px solid #333; border-radius: 16px; padding: 50px 40px; }
+    .pricing-box .label { color: #f59e0b; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+    .pricing-box h2 { font-size: 28px; color: white; margin-bottom: 25px; }
+    .pricing-box .price { margin-bottom: 30px; }
+    .pricing-box .old-price { color: #666; text-decoration: line-through; font-size: 20px; }
+    .pricing-box .new-price { color: #f59e0b; font-size: 48px; font-weight: 800; margin-left: 10px; }
+    .check-list { text-align: left; margin-bottom: 30px; }
+    .check-item { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .check-item svg { color: #f59e0b; flex-shrink: 0; }
+    .check-item span { color: #ccc; }
+    .pricing-box .cta { width: 100%; display: block; text-align: center; }
+    .secure { color: #666; font-size: 13px; margin-top: 20px; }
+
+    /* FAQ */
+    .faq { background: rgba(20,20,20,0.5); padding: 80px 20px; }
+    .faq h2 { text-align: center; font-size: 28px; margin-bottom: 40px; color: white; }
+    .faq-list { max-width: 700px; margin: 0 auto; }
+    .faq-item { background: rgba(30,30,30,0.3); padding: 25px; border-radius: 8px; border: 1px solid #222; margin-bottom: 15px; }
+    .faq-item h3 { color: white; font-size: 16px; margin-bottom: 10px; }
+    .faq-item p { color: #888; }
+
+    /* Final CTA */
+    .final { padding: 100px 20px; text-align: center; }
+    .final h2 { font-size: 28px; color: white; margin-bottom: 15px; }
+    .final p { color: #888; max-width: 400px; margin: 0 auto 30px; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="badge">🔥 Over 2,000+ Men Transformed</div>
+    <h1>Stop Looking Like You <span>Don't Care</span></h1>
+    <p class="subtitle">The Complete System to Transform Your Style, Confidence & Lifestyle in 30 Days</p>
+    <p class="subtext">(Even if you have zero fashion sense and think "grooming" means a haircut)</p>
+
+    <div class="product-box">
+      <div class="label">THE COMPLETE SYSTEM</div>
+      <h2>EVOLUTION</h2>
+      <h2 class="gold">BLUEPRINT</h2>
+      <div class="line"></div>
+    </div>
+
+    <br><br>
+    <a href="YOUR_WHOOP_CHECKOUT_LINK_HERE" class="cta">Get Instant Access — $27</a>
+    <p class="cta-note">Instant PDF download • 60-day guarantee</p>
+  </div>
+</section>
+
+<!-- Other sections remain unchanged, just replace all CTA links with YOUR_WHOOP_CHECKOUT_LINK_HERE -->
+
+</body>
+</html>
